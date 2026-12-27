@@ -1,410 +1,337 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml">
+<html lang="en">
 <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
-    <meta name="description" content="A Dataset and Remote Sensing Benchmark for Multimodal Cloud Removal" />
-    <meta name="author" content="Patrick Ebel" />
-    <!--[if IE]>
-        <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
-        <![endif]-->
-    <title>SEN12MS-CR Dataset</title>
-    <!-- BOOTSTRAP CORE STYLE CSS -->
-    <link href="../assets/css/bootstrap.css" rel="stylesheet" />
-    <!-- Font-Awesome Icons Styles -->
-    <link href="../assets/css/font-awesome.css" rel="stylesheet" />
-     <!-- Pretty Photo For PopUp Styles -->
-    <link href="../assets/css/prettyPhoto.css" rel="stylesheet" />
-    <!-- CUSTOM STYLE CSS -->
-    <link href="../assets/css/custom.css" rel="stylesheet" />    
-    <!-- GOOGLE FONT -->
-    <link href='http://fonts.googleapis.com/css?family=Open+Sans' rel='stylesheet' type='text/css' />
-<style>
-
-</style>
-
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A Dataset and Remote Sensing Benchmark for Multimodal Cloud Removal">
+  <meta name="author" content="Patrick Ebel">
+  <title>SEN12MS-CR Dataset</title>
+  <link rel="stylesheet" href="../assets/css/custom.css">
 </head>
 <body>
-	<!-- insert MathJax to render LaTeX code via js -->
-	<script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
-	<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-		 <section id="home-sec">
- 		 <div class="imgandtextbanner">
-		 	<img src="../assets/img/banners/ROIs2017_103/banner.gif" alt="cloudy_banner" style="width:80%; height:800px;">
-		  	<div class="centeredtextblock">
-				<h1>SEN12MS-CR DATASET</h1> 
-				<h4>A Dataset and Remote Sensing Benchmark <br> 
-					for Multimodal Cloud Removal</h4>
-		  	</div>
-		</div> 
-		   
-		 </section>
+  <header id="home-sec" class="hero-section">
+    <div class="hero-banner">
+      <img
+        class="hero-banner__img hero-banner__img--clear"
+        src="../assets/img/banners/ROIs2017_103/clear.webp"
+        alt="Cloud-free optical Sentinel-2 satellite view"
+        width="1200"
+        height="861"
+        fetchpriority="high"
+        decoding="async"
+      >
+      <img
+        class="hero-banner__img hero-banner__img--cloudy"
+        src="../assets/img/banners/ROIs2017_103/cloudy.webp"
+        alt=""
+        aria-hidden="true"
+        width="1200"
+        height="861"
+        decoding="async"
+      >
+      <div class="hero-overlay">
+        <h1>SEN12MS-CR DATASET</h1>
+        <p class="hero-subtitle">
+          A Dataset and Remote Sensing Benchmark<br>
+          for Multimodal Cloud Removal
+        </p>
+      </div>
+    </div>
+  </header>
 
-    <!-- HOME/VEDIO SECTION END-->
-	<br />
-<br />
-<br />
-<br />
-       <section id="Introduction-sec"  >
+  <main>
+    <section id="Introduction-sec" class="content-section">
+      <h2 class="head-line">Introduction</h2>
+      <div class="prose">
+        <p>
+          On average, over half of all optical observations acquired via spaceborne Earth imagery are affected by clouds. As cloud coverage severely impedes the ongoing observation of Earth, the automated reconstruction of noisy or cloud covered information is a persistent problem in signal processing and remote sensing. While classical remote sensing applications oftentimes focused on narrowly-defined areals and case studies, the increasing availability of public-access, daily and large-scale satellite monitoring shifted the community's interest towards globally applicable methodology. To support the development of modern machine learning techniques for the purpose of cloud removal on whole-planet satellite data, we curated a large data set for training and evaluating new approaches.
+        </p>
+        <p>
+          This data set, SEN12MS-CR, is a multi-modal and mono-temporal data set for cloud removal. It contains paired and co-registered space-borne radar measurements practically unaffected by clouds, as well as cloud-covered and cloud-free multi-spectral optical satellite observations. The radar and optical data are collected via Sentinel-1 and Sentinel-2 satellites from European Space Agency's Copernicus mission, respectively. The Sentinel satellites provide public access data and are among the most prominent satellites in Earth observation.
+        </p>
+        <p>
+          SEN12MS-CR is the first public data set for cloud removal in Earth observation to provide a large-scale global and all-season coverage. Based on the observation that cloud coverage varies widely in practice, all scenarios ranging from clear skies to absolute coverage are contained in the train and test data. By making this curated and readily pre-processed data set available to the research community, we hope to help advance automated cloud removal in optical satellite data.
+        </p>
+      </div>
 
-           
-            <div class="container basic-set" >
-                <div class="row text-center">
-                    <div class="col-md-12">
-                        <h3 class="head-line"><span ></span>   Introduction <span > </span> </h3>
-                        
-                    </div>
-                </div>
-              <p class="lfs96-p">
-              		On average, over half of all optical observations acquired via spaceborne Earth imagery are affected by clouds. As cloud coverage severely impedes the ongoing observation of Earth, the automated reconstruction of noisy or cloud covered information is a persistent problem in signal processing and remote sensing. While classical remote sensing applications oftentimes focused on narrowly-defined areals and case studies, the increasing availability of public-access, daily and large-scale satellite monitoring shifted the community's interest towards globally applicable methodology. To support the development of modern machine learning techniques for the purpose of cloud removal on whole-planet satellite data, we curated a large data set for training and evaluating new approaches.
-				</p>  <br />
-				<p class="lfs96-p">
-This data set, SEN12MS-CR, is a multi-modal and mono-temporal data set for cloud removal. It contains paired and co-registered space-borne radar measurements practically unaffected by clouds, as well as cloud-covered and cloud-free multi-spectral optical satellite observations. The radar and optical data are collected via Sentinel-1 and Sentinel-2 satellites from European Space Agency's Copernicus mission, respectively. The Sentinel satellites provide public access data and are among the most prominent satellites in Earth observation. 
-				</p>  <br />
-				<p class="lfs96-p">
-SEN12MS-CR is the first public data set for cloud removal in Earth observation to provide a large-scale global and all-season coverage. Based on the observation that cloud coverage varies widely in practice, all scenarios ranging from clear skies to absolute coverage are contained in the train and test data. By making this curated and readily pre-processed data set available to the research community, we hope to hope to help advance automated cloud removal in optical satellite data.
-                  </p>
-                  <br />
-			
-           <figure class="item">
-            	<img src="../assets/img/samples/mono/sample_mono.png" class="img-responsive " alt="" width="800px" style="margin:auto;"/>
-                <figcaption class="caption"><small>Exemplary triplets of data. Every sample in SEN12MS-CR is a tuple consisting of 2-bands Sentinel-1 radar measurements, as well as cloudy and cloud-free 13-bands Sentinel-2 optical observations.</small></figcaption>
-		   </figure>
-		   
-           </div>
-           </section>
-		   	<br />
-			<br />
-			<br />
-			<br />
+      <figure class="media-figure">
+        <img
+          class="figure-img--sample"
+          src="../assets/img/samples/mono/sample_mono.webp"
+          alt="Exemplary triplet from SEN12MS-CR showing Sentinel-1 radar, cloudy Sentinel-2 optical, and cloud-free Sentinel-2 optical patches"
+          width="691"
+          height="218"
+          loading="lazy"
+          decoding="async"
+        >
+        <figcaption>
+          Exemplary triplets of data. Every sample in SEN12MS-CR is a tuple consisting of 2-bands Sentinel-1 radar measurements, as well as cloudy and cloud-free 13-bands Sentinel-2 optical observations.
+        </figcaption>
+      </figure>
+    </section>
 
-		   <section id="Statistics-sec"  >
-           
-            <div class="container basic-set" >
-                <div class="row text-center">
-                    <div class="col-md-12">
-                        <h3 class="head-line"><span ></span>   Statistics <span > </span> </h3>
-                        
-                    </div>
-                </div>
-					  <p class="lfs96-p">
-                      SEN12MS-CR is a global data set for multi-modal cloud removal. It contains observations covering 175 globally distributed Regions of Interest recorded in one of four seasons throughout the year of 2018. For each region, synthetic aperture radar (SAR) Sentinel-1 as well as cloudy and cloud-free optical multi-spectral Sentinel-2 are provided. The full-scene images are sliced up into a total of 122,218 patch triplets, each patch of size \(256 \times 256 \: px^2\). The samples are patch-wise co-registered and fully compatible with the <a href="https://github.com/schmitt-muc/SEN12MS"; target="_blank">SEN12MS data set</a>, such that semantic segmentation and scene classification can be performed based on the available semantic land cover annotations. The approximate cloud coverage of all data is about at circa 48%---reaching from clear-view images (e.g. for validation purposes), over semi-transparent haze or small clouds to dense and wide cloud coverage.
-                  </p>
-            <figure class="item">
-            	<img src="../assets/img/maps/SEN12MS_atlas.png" class="img-responsive " alt="" width="900px" style="margin:auto;"/>
-                <figcaption class="caption"><small>Geospatial distribution of ROI in SEN12MS-CR. Different colors indicate differences in seasons collected.</small></figcaption>
-			</figure>
-           </div>
-           </section>
-		   <br />
+    <section id="Statistics-sec" class="content-section">
+      <h2 class="head-line">Statistics</h2>
+      <div class="prose">
+        <p>
+          SEN12MS-CR is a global data set for multi-modal cloud removal. It contains observations covering 175 globally distributed Regions of Interest recorded in one of four seasons throughout the year of 2018. For each region, synthetic aperture radar (SAR) Sentinel-1 as well as cloudy and cloud-free optical multi-spectral Sentinel-2 are provided. The full-scene images are sliced up into a total of 122,218 patch triplets, each patch of size 256 &times; 256&nbsp;px<sup>2</sup>. The samples are patch-wise co-registered and fully compatible with the <a href="https://github.com/schmitt-muc/SEN12MS" target="_blank" rel="noopener noreferrer">SEN12MS data set</a>, such that semantic segmentation and scene classification can be performed based on the available semantic land cover annotations. The approximate cloud coverage of all data is about at circa 48%&mdash;reaching from clear-view images (e.g. for validation purposes), over semi-transparent haze or small clouds to dense and wide cloud coverage.
+        </p>
+      </div>
 
-           <figure class="item">
-            	<img src="../assets/img/monotemp_full_scene.png" class="img-responsive " alt="" width="1000px" style="margin:auto;"/>
-                <figcaption class="caption"><small>Exemplary cloud removal results. Left to right: Radar data, loud-covered optical data, cloud-removed optical predictions and cloud-free reference optical data.</small></figcaption>
-		   </figure>
-		   
-<br />
-<br />
-<br />
+      <figure class="media-figure">
+        <img
+          class="figure-img--map"
+          src="../assets/img/maps/SEN12MS_atlas.webp"
+          alt="World map showing the geospatial distribution of Regions of Interest in SEN12MS-CR across four seasons"
+          width="1057"
+          height="546"
+          loading="lazy"
+          decoding="async"
+        >
+        <figcaption>
+          Geospatial distribution of ROI in SEN12MS-CR. Different colors indicate differences in seasons collected.
+        </figcaption>
+      </figure>
 
-<p style="text-align:center;"><span style="text-decoration:underline">Benchmarking</span></p>
+      <figure class="media-figure">
+        <img
+          class="figure-img--wide"
+          src="../assets/img/monotemp_full_scene.webp"
+          alt="Exemplary cloud removal results showing radar data, cloud-covered optical data, cloud-removed optical predictions, and cloud-free reference optical data"
+          width="1400"
+          height="330"
+          loading="lazy"
+          decoding="async"
+        >
+        <figcaption>
+          Exemplary cloud removal results. Left to right: Radar data, cloud-covered optical data, cloud-removed optical predictions and cloud-free reference optical data.
+        </figcaption>
+      </figure>
 
-<style type="text/css">
-.tg  {border-collapse:collapse;border-spacing:0;}
-.tg td{border-color:black;border-style:solid;border-width:1px;font-family:Arial, sans-serif;font-size:14px;
-  overflow:hidden;padding:8px 20px;word-break:normal;}
-.tg th{border-color:black;border-style:solid;border-width:1px;font-family:Arial, sans-serif;font-size:14px;
-  font-weight:normal;overflow:hidden;padding:8px 20px;word-break:normal;}
-.tg .tg-z4i2{border-color:#000000;text-align:left;vertical-align:middle}
-.tg .tg-km2t{border-color:#000000;font-weight:bold;text-align:left;vertical-align:top}
-.tg .tg-zv4m{border-color:#000000;text-align:left;vertical-align:top}
-</style>
-<table class="tg">
-<thead>
-  <tr>
-    <th class="tg-z4i2">Method</th>
-    <th class="tg-z4i2">MAE &#8595</th>
-    <th class="tg-z4i2">SAM &#8595</th>
-    <th class="tg-z4i2">PSNR &#8593</th>
-    <th class="tg-z4i2">SSIM &#8593</th>
-  </tr>
-</thead>
-<tbody>
-  <tr>
-    <td class="tg-zv4m">McGAN <a href="https://openaccess.thecvf.com/content_cvpr_2017_workshops/w18/html/Enomoto_Filmy_Cloud_Removal_CVPR_2017_paper.html"; target="_blank">(Enomoto et al., 2017)</a></td>
-    <td class="tg-zv4m">0.048</td>
-    <td class="tg-zv4m">15.676</td>
-    <td class="tg-zv4m">25.14</td>
-    <td class="tg-zv4m">0.744</td>
-  </tr>
-  <tr>
-    <td class="tg-zv4m">SAR-Opt-cGAN <a href="https://ieeexplore.ieee.org/document/8519215"; target="_blank">(Grohnfeldt et al., 2018)</a></td>
-    <td class="tg-zv4m">0.043</td>
-    <td class="tg-zv4m">15.494</td>
-    <td class="tg-zv4m">25.59</td>
-    <td class="tg-zv4m">0.764</td>
-  </tr>
-  <tr>
-    <td class="tg-zv4m"><span style="font-weight:400;font-style:normal">SAR2OPT <a href="https://www.isprs-ann-photogramm-remote-sens-spatial-inf-sci.net/IV-1/5/2018/"; target="_blank">(Bermudez et al., 2018)</a></span></td>
-    <td class="tg-zv4m">0.042</td>
-    <td class="tg-zv4m">14.788</td>
-    <td class="tg-zv4m">25.87</td>
-    <td class="tg-zv4m">0.793</td>
-  </tr>
-  <tr>
-    <td class="tg-zv4m">SpA GAN <a href="https://arxiv.org/abs/2009.13015"; target="_blank">(Pan, 2020)</a></td>
-    <td class="tg-zv4m">0.045</td>
-    <td class="tg-zv4m">18.085</td>
-    <td class="tg-zv4m">24.78</td>
-    <td class="tg-zv4m">0.754</td>
-  </tr>
-  <tr>
-    <td class="tg-zv4m">Simulation-Fusion GAN <a href="https://www.mdpi.com/2072-4292/12/1/191"; target="_blank">(Gao et al., 2020)</a></td>
-    <td class="tg-zv4m">0.045</td>
-    <td class="tg-zv4m">16.633</td>
-    <td class="tg-zv4m">24.73</td>
-    <td class="tg-zv4m">0.701</td>
-  </tr>
-  <tr>
-    <td class="tg-zv4m">DSen2-CR <a href="https://www.sciencedirect.com/science/article/pii/S0924271620301398"; target="_blank">(Meraner et al., 2020)</a></td>
-    <td class="tg-zv4m">0.031</td>
-    <td class="tg-zv4m">9.472</td>
-    <td class="tg-zv4m">27.76</td>
-    <td class="tg-zv4m">0.874</td>
-  </tr>
-  <tr>
-    <td class="tg-zv4m">GLF-CR <a href="https://www.sciencedirect.com/science/article/pii/S0924271622002064"; target="_blank">(Xu et al., 2022)</a></td>
-    <td class="tg-zv4m">0.028</td>
-    <td class="tg-zv4m">8.981</td>
-    <td class="tg-zv4m">28.64</td>
-    <td class="tg-zv4m">0.885</td>
-  </tr>
-  <tr>
-    <td class="tg-zv4m">UnCRtainTS L2 <a href="https://arxiv.org/abs/2304.05464"; target="_blank">(Ebel et al., 2023)</a></td>
-    <td class="tg-zv4m">0.027</td>
-    <td class="tg-zv4m">8.320</td>
-    <td class="tg-zv4m">28.90</td>
-    <td class="tg-zv4m">0.880</td>
-  </tr>
-  <tr>
-    <td class="tg-zv4m">ACA-Net <a href="https://doi.org/10.1016/j.eswa.2025.129859"; target="_blank">(Huang et al., 2024)</a></td>
-    <td class="tg-z4i2">0.025</td>
-    <td class="tg-z4i2">7.770</td>
-    <td class="tg-z4i2">29.78</td>
-    <td class="tg-z4i2">0.896</td>
-  </tr>
-  <tr>
-    <td class="tg-zv4m">DiffCR <a href="https://ieeexplore.ieee.org/abstract/document/10436560"; target="_blank">(Zou et al., 2024)</a></td>
-    <td class="tg-zv4m">0.019</td>
-    <td class="tg-zv4m">5.821</td>
-    <td class="tg-zv4m">31.77</td>
-    <td class="tg-zv4m">0.902</td>
-  </tr>
-  <tr>
-    <td class="tg-zv4m">EMRDM <a href="https://openaccess.thecvf.com/content/CVPR2025/html/Liu_Effective_Cloud_Removal_for_Remote_Sensing_Images_by_an_Improved_CVPR_2025_paper.html"; target="_blank">(Liu et al., 2025)</a></td>
-    <td class="tg-zv4m">0.018</td>
-    <td class="tg-zv4m">5.267</td>
-    <td class="tg-zv4m">32.14</td>
-    <td class="tg-zv4m">0.924</td>
-  </tr>
-  <tr>
-    <td class="tg-zv4m">ECRformer-Light <a href="https://www.sciencedirect.com/science/article/abs/pii/S0924271626001814"; target="_blank">(Zhang et al., 2026)</a></td>
-    <td class="tg-zv4m">0.018</td>
-    <td class="tg-zv4m">5.026</td>
-    <td class="tg-zv4m">32.75</td>
-    <td class="tg-zv4m">0.920</td>
-  </tr>
-  <tr>
-    <td class="tg-zv4m">ECRformer <a href="https://www.sciencedirect.com/science/article/abs/pii/S0924271626001814"; target="_blank">(Zhang et al., 2026)</a></td>
-    <td class="tg-km2t">0.016</td>
-    <td class="tg-km2t">4.693</td>
-    <td class="tg-km2t">33.37</td>
-    <td class="tg-km2t">0.932</td>
-  </tr>
-</tbody>
-</table>
+      <h3 class="sub-heading sub-heading--centered">Benchmarking</h3>
+      <div class="table-wrap">
+        <table class="data-table data-table--benchmark">
+          <thead>
+            <tr>
+              <th>Method</th>
+              <th>MAE &darr;</th>
+              <th>SAM &darr;</th>
+              <th>PSNR &uarr;</th>
+              <th>SSIM &uarr;</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>McGAN <a href="https://openaccess.thecvf.com/content_cvpr_2017_workshops/w18/html/Enomoto_Filmy_Cloud_Removal_CVPR_2017_paper.html" target="_blank" rel="noopener noreferrer">(Enomoto et al., 2017)</a></td>
+              <td>0.048</td>
+              <td>15.676</td>
+              <td>25.14</td>
+              <td>0.744</td>
+            </tr>
+            <tr>
+              <td>SAR-Opt-cGAN <a href="https://ieeexplore.ieee.org/document/8519215" target="_blank" rel="noopener noreferrer">(Grohnfeldt et al., 2018)</a></td>
+              <td>0.043</td>
+              <td>15.494</td>
+              <td>25.59</td>
+              <td>0.764</td>
+            </tr>
+            <tr>
+              <td>SAR2OPT <a href="https://www.isprs-ann-photogramm-remote-sens-spatial-inf-sci.net/IV-1/5/2018/" target="_blank" rel="noopener noreferrer">(Bermudez et al., 2018)</a></td>
+              <td>0.042</td>
+              <td>14.788</td>
+              <td>25.87</td>
+              <td>0.793</td>
+            </tr>
+            <tr>
+              <td>SpA GAN <a href="https://arxiv.org/abs/2009.13015" target="_blank" rel="noopener noreferrer">(Pan, 2020)</a></td>
+              <td>0.045</td>
+              <td>18.085</td>
+              <td>24.78</td>
+              <td>0.754</td>
+            </tr>
+            <tr>
+              <td>Simulation-Fusion GAN <a href="https://www.mdpi.com/2072-4292/12/1/191" target="_blank" rel="noopener noreferrer">(Gao et al., 2020)</a></td>
+              <td>0.045</td>
+              <td>16.633</td>
+              <td>24.73</td>
+              <td>0.701</td>
+            </tr>
+            <tr>
+              <td>DSen2-CR <a href="https://www.sciencedirect.com/science/article/pii/S0924271620301398" target="_blank" rel="noopener noreferrer">(Meraner et al., 2020)</a></td>
+              <td>0.031</td>
+              <td>9.472</td>
+              <td>27.76</td>
+              <td>0.874</td>
+            </tr>
+            <tr>
+              <td>GLF-CR <a href="https://www.sciencedirect.com/science/article/pii/S0924271622002064" target="_blank" rel="noopener noreferrer">(Xu et al., 2022)</a></td>
+              <td>0.028</td>
+              <td>8.981</td>
+              <td>28.64</td>
+              <td>0.885</td>
+            </tr>
+            <tr>
+              <td>UnCRtainTS L2 <a href="https://arxiv.org/abs/2304.05464" target="_blank" rel="noopener noreferrer">(Ebel et al., 2023)</a></td>
+              <td>0.027</td>
+              <td>8.320</td>
+              <td>28.90</td>
+              <td>0.880</td>
+            </tr>
+            <tr>
+              <td>ACA-Net <a href="https://doi.org/10.1016/j.eswa.2025.129859" target="_blank" rel="noopener noreferrer">(Huang et al., 2024)</a></td>
+              <td>0.025</td>
+              <td>7.770</td>
+              <td>29.78</td>
+              <td>0.896</td>
+            </tr>
+            <tr>
+              <td>DiffCR <a href="https://ieeexplore.ieee.org/abstract/document/10436560" target="_blank" rel="noopener noreferrer">(Zou et al., 2024)</a></td>
+              <td>0.019</td>
+              <td>5.821</td>
+              <td>31.77</td>
+              <td>0.902</td>
+            </tr>
+            <tr>
+              <td>EMRDM <a href="https://openaccess.thecvf.com/content/CVPR2025/html/Liu_Effective_Cloud_Removal_for_Remote_Sensing_Images_by_an_Improved_CVPR_2025_paper.html" target="_blank" rel="noopener noreferrer">(Liu et al., 2025)</a></td>
+              <td>0.018</td>
+              <td>5.267</td>
+              <td>32.14</td>
+              <td>0.924</td>
+            </tr>
+            <tr>
+              <td>ECRformer-Light <a href="https://www.sciencedirect.com/science/article/abs/pii/S0924271626001814" target="_blank" rel="noopener noreferrer">(Zhang et al., 2026)</a></td>
+              <td>0.018</td>
+              <td>5.026</td>
+              <td>32.75</td>
+              <td>0.920</td>
+            </tr>
+            <tr>
+              <td>ECRformer <a href="https://www.sciencedirect.com/science/article/abs/pii/S0924271626001814" target="_blank" rel="noopener noreferrer">(Zhang et al., 2026)</a></td>
+              <td class="best">0.016</td>
+              <td class="best">4.693</td>
+              <td class="best">33.37</td>
+              <td class="best">0.932</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
 
-<br /> 
-<p style="text-align:center;">
-Feel free to report this benchmarking of prior methods in your work utilizing SEN12MS-CR. 
-<br /> 
-Please reach out to us if you would like to have your work referenced and your model included in the benchmark.
-<br /> <br /> 
-While doing so, please check if your experimental protocol follows the preceding benchmarking implementations, 
-<br />
-	e.g. being evaluated on all multi-spectral bands, on each test split ROI and reporting the aforementioned metrics.
-<br />
-For your convenience, you may find available code such as the 
-<a href="https://github.com/PatrickTUM/SEN12MS-CR-TS/blob/2af933422f58fdfd6fc826ba3a827b288aad36fb/data/dataLoader.py#L372">
-SEN12MS-CR
-</a> 
-or 
-<a href="https://github.com/PatrickTUM/SEN12MS-CR-TS/blob/2af933422f58fdfd6fc826ba3a827b288aad36fb/data/dataLoader.py#L106">
-SEN12MS-CR-TS
-</a> 
-dataloaders or the 
-<a href="https://github.com/PatrickTUM/UnCRtainTS/blob/main/model/src/learning/metrics.py">
-evaluation scripts
-</a> 
-useful.
-</p>
+      <p class="note-centered">
+        Feel free to report this benchmarking of prior methods in your work utilizing SEN12MS-CR.<br>
+        Please reach out to us if you would like to have your work referenced and your model included in the benchmark.
+      </p>
+      <p class="note-centered">
+        While doing so, please check if your experimental protocol follows the preceding benchmarking implementations, e.g. being evaluated on all multi-spectral bands, on each test split ROI and reporting the aforementioned metrics.<br>
+        For your convenience, you may find available code such as the
+        <a href="https://github.com/PatrickTUM/SEN12MS-CR-TS/blob/2af933422f58fdfd6fc826ba3a827b288aad36fb/data/dataLoader.py#L372" target="_blank" rel="noopener noreferrer">SEN12MS-CR</a>
+        or
+        <a href="https://github.com/PatrickTUM/SEN12MS-CR-TS/blob/2af933422f58fdfd6fc826ba3a827b288aad36fb/data/dataLoader.py#L106" target="_blank" rel="noopener noreferrer">SEN12MS-CR-TS</a>
+        dataloaders or the
+        <a href="https://github.com/PatrickTUM/UnCRtainTS/blob/main/model/src/learning/metrics.py" target="_blank" rel="noopener noreferrer">evaluation scripts</a>
+        useful.
+      </p>
+    </section>
 
-<br />
-<br />
-<br />
-<br />
-		   <section id="Download-sec"  >
+    <section id="Download-sec" class="content-section">
+      <h2 class="head-line">Download</h2>
 
-           
-            <div class="container basic-set" >
-                <div class="row text-center">
-                    <div class="col-md-12">
-
-                        <h3 class="head-line"><span ></span>   Download <span > </span> </h3>
-                        
-                    </div>
-                </div>
-		    <div class="txt-block">
-
-									<p style="width:1000px;">
-											1. Dataset
-										
-									</p>
-			    <p style="text-align:center;">
-                            Download Link <a href="https://mediatum.ub.tum.de/1554803"; target="_blank">here</a> and <a href="https://u.pcloud.link/publink/show?code=kZ46bk0Z5JKM8r2bzfyjYl3dW85U60XaBmPV"; target="_blank">here (supplementary, e.g. splits)</a><br/><br/>
-                Note: You can also download (parts of) the data in the terminal (passwd: m1554803) using wget or rsync, for instance via <br/>
-                
-               	<code>
-           			wget "ftp://m1554803:m1554803@dataserv.ub.tum.de/ROIs1158_spring_s1.tar.gz" 
-				</code><br/>
-               	<code>
-				rsync -chavzP --stats rsync://m1554803@dataserv.ub.tum.de/m1554803/ .
-				</code><br/><br/>
-				</p>
-				<p style="text-align:center;">
-				 <b>Update: </b> You can now easily get the dataset via this automated downloading script <a href="https://github.com/PatrickTUM/SEN12MS-CR-TS/blob/master/util/dl_data.sh"; target="_blank">here</a>.
-				</p>
-                  
+      <div class="download-block">
+        <h3 class="sub-heading">1. Dataset</h3>
+        <div class="download-block__body">
+          <p>
+            Download Link <a href="https://mediatum.ub.tum.de/1554803" target="_blank" rel="noopener noreferrer">here</a> and <a href="https://u.pcloud.link/publink/show?code=kZ46bk0Z5JKM8r2bzfyjYl3dW85U60XaBmPV" target="_blank" rel="noopener noreferrer">here (supplementary, e.g. splits)</a>
+          </p>
+          <p>
+            Note: You can also download (parts of) the data in the terminal (passwd: m1554803) using wget or rsync, for instance via<br>
+            <code class="cmd-snippet">wget "ftp://m1554803:m1554803@dataserv.ub.tum.de/ROIs1158_spring_s1.tar.gz"</code><br>
+            <code class="cmd-snippet">rsync -chavzP --stats rsync://m1554803@dataserv.ub.tum.de/m1554803/ .</code>
+          </p>
+          <p>
+            <strong>Update:</strong> You can now easily get the dataset via this automated downloading script <a href="https://github.com/PatrickTUM/SEN12MS-CR-TS/blob/master/util/dl_data.sh" target="_blank" rel="noopener noreferrer">here</a>.
+          </p>
         </div>
-        		    <div class="txt-block">
+      </div>
 
-									<p style="width:1000px;">
-											2. Code
-										
-									</p>
-			    <p style="text-align:center;">
-                            Download Links <a href="https://github.com/PatrickTUM/SEN12MS-CR-TS"; target="_blank">here</a> and <a href="https://github.com/ameraner/dsen2-cr"; target="_blank">here</a>
-                </p>
-                  
+      <div class="download-block">
+        <h3 class="sub-heading">2. Code</h3>
+        <div class="download-block__body">
+          <p>
+            Download Links <a href="https://github.com/PatrickTUM/SEN12MS-CR-TS" target="_blank" rel="noopener noreferrer">here</a> and <a href="https://github.com/ameraner/dsen2-cr" target="_blank" rel="noopener noreferrer">here</a>
+          </p>
         </div>
-        
-				<div class="txt-block">
+      </div>
 
-									<p style="width:1000px;">
-											3. Trained Models
-									</p>
-                  
+      <div class="download-block">
+        <h3 class="sub-heading">3. Trained Models</h3>
+        <p class="table-title">Cloud Removal Models</p>
+        <div class="table-wrap">
+          <table class="data-table data-table--models">
+            <thead>
+              <tr>
+                <th>Model</th>
+                <th>Weights Download</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>DSen2-CR</td>
+                <td>
+                  <a href="https://drive.google.com/file/d/1L3YUVOnlg67H5VwlgYO9uC9iuNlq7VMg/view?usp=sharing" title="large ResNet" target="_blank" rel="noopener noreferrer">GoogleDrive</a><br>
+                  <a href="https://u.pcloud.link/publink/show?code=XZD6bk0Zjkq1tI2qPjbCAa7gKDJ1ObwmWsBV" title="large ResNet" target="_blank" rel="noopener noreferrer">pCloud Share</a>
+                </td>
+                <td>[Tensorflow] The network trained on SEN12MS-CR in <em>Meraner et al 2020</em> on paired radar and cloudy optical satellite observations.</td>
+              </tr>
+              <tr>
+                <td>ResNet</td>
+                <td>
+                  <a href="https://u.pcloud.link/publink/show?code=XZx6bk0ZTAa8d52TH7HpDBBN5tBUXhOfkC0X" title="small ResNet" target="_blank" rel="noopener noreferrer">pCloud Share</a>
+                </td>
+                <td>[PyTorch] A ResNet16 pre-trained for mono-temporal cloud removal on <a href="#home-sec">SEN12MS-CR</a>. Takes radar and multi-spectral satellite data as inputs to make cloud-removed multispectral optical predictions.</td>
+              </tr>
+              <tr>
+                <td>GLF-CR</td>
+                <td>
+                  <a href="https://drive.google.com/file/d/11EYrrqLzlqrDgrJNgIW7IY0nSz_S5y9Z/view?usp=sharing" target="_blank" rel="noopener noreferrer">Google Drive</a>
+                </td>
+                <td>[PyTorch] The vision transformer cloud removal network trained on SEN12MS-CR in <em>Xu et al 2022</em> on paired radar and cloudy optical satellite observations. Code <a href="https://github.com/xufangchn/GLF-CR" target="_blank" rel="noopener noreferrer">here</a>.</td>
+              </tr>
+              <tr>
+                <td>UnCRtainTS (t=1)</td>
+                <td>
+                  <a href="https://u.pcloud.link/publink/show?code=kZYIbk0ZBSU3dvlJRRhwPmraR922E5MRzlpX" target="_blank" rel="noopener noreferrer">pCloud Share</a>
+                </td>
+                <td>[PyTorch] The monotemporal version of the uncertainty prediction network trained on SEN12MS-CR in <em>Ebel et al 2023</em> on paired radar and cloudy optical satellite observations. Code <a href="https://github.com/PatrickTUM/UnCRtainTS" target="_blank" rel="noopener noreferrer">here</a>.</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
+      </div>
+    </section>
 
+    <section id="References-sec" class="content-section">
+      <h2 class="head-line">References</h2>
+      <h3 class="sub-heading">1. Citation</h3>
+      <p class="citation-intro">If you utilize this dataset in your work, please use the following citation:</p>
+<pre class="citation-card">@article{sen12mscr,
+    title = {{Multisensor Data Fusion for Cloud Removal in Global and All-Season Sentinel-2 Imagery}},
+    author = {Ebel, Patrick and Meraner, Andrea and Schmitt, Michael and Zhu, Xiao Xiang},
+    journal = {IEEE Transactions on Geoscience and Remote Sensing},
+    year = {2020},
+    publisher = {IEEE}
+}</pre>
+    </section>
+  </main>
 
-        
-<p style="text-align:center;">
-                            Cloud Removal Models
-                  </p>
-<table class="tg">
-<thead>
-  <tr>
-    <th class="tg-804w">Model</th>
-    <th class="tg-804w">Weights Download</th>
-    <th class="tg-804w">Description</th>
-  </tr>
-</thead>
-<tbody>
-  <tr>
-    <td class="tg-804w">DSen2-CR</td>
-    <td class="tg-804w"><a href="https://drive.google.com/file/d/1L3YUVOnlg67H5VwlgYO9uC9iuNlq7VMg/view?usp=sharing"; title="large ResNet"; target="_blank">GoogleDrive</a> </br><a href="https://u.pcloud.link/publink/show?code=XZD6bk0Zjkq1tI2qPjbCAa7gKDJ1ObwmWsBV"; title="large ResNet"; target="_blank">pCloud Share</a></td>
-    <td class="tg-804w">[Tensorflow] The network trained on SEN12MS-CR in <i>Meraner et al 2020</i> on paired radar and cloudy optical satellite observations.</td>
-  </tr>
-  <tr>
-    <td class="tg-804w">ResNet</td>
-    <td class="tg-804w"><a href="https://u.pcloud.link/publink/show?code=XZx6bk0ZTAa8d52TH7HpDBBN5tBUXhOfkC0X"; title="small ResNet"; target="_blank">pCloud Share</a><br></td>
-    <td class="tg-804w">[PyTorch] A ResNet16 pre-trained for mono-temporal cloud removal on <a href=#"; target="_blank">SEN12MS-CR</a>. Takes radar and multi-spectral satellite data as inputs to make cloud-removed multispectral optical predictions.</td>
-  </tr>
-  <tr>
-    <td class="tg-zda1">GLF-CR</td>
-    <td class="tg-zda1"><a href="https://drive.google.com/file/d/11EYrrqLzlqrDgrJNgIW7IY0nSz_S5y9Z/view?usp=sharing"; target="_blank">Google Drive</a></td>
-    <td class="tg-zda2">[PyTorch] The vision transformer cloud removal network trained on SEN12MS-CR in <i>Xu et al 2022</i> on  paired radar and cloudy optical satellite observations. Code <a href="https://github.com/xufangchn/GLF-CR"; target="_blank">here</a>.</td>
-  </tr>
-  <tr>
-    <td class="tg-zda1">UnCRtainTS (t=1)</td>
-    <td class="tg-zda1"><a href="https://u.pcloud.link/publink/show?code=kZYIbk0ZBSU3dvlJRRhwPmraR922E5MRzlpX"; target="_blank">pCloud Share</a></td>
-    <td class="tg-zda2">[PyTorch] The monotemporal version of the uncertainty prediction network trained on SEN12MS-CR in <i>Ebel et al 2023</i> on  paired radar and cloudy optical satellite observations. Code <a href="https://github.com/PatrickTUM/UnCRtainTS"; target="_blank">here</a>.</td>
-  </tr>
-  <tr>
-  </tr>
-</tbody>
-</table>
-<br>
-</div>
-</section>
-
-<br />
-<br />
-<br />
-<br />
-
-<section id="References-sec"  >
-           
-    <div class="container basic-set" >
-        <div class="row text-center">
-            <div class="col-md-12">
-                <h3 class="head-line"><span ></span>   References <span > </span> </h3>    
-            </div>
-        </div>
-              
-  		<div class="txt-block">
-			<p style="max-width:1000px;">
-					1. Citation <br> <br>
-					&nbsp &nbsp If you utilize this dataset in your work, please use the following citation:
-			</p>
-			<p id = "rcorners2">
-			<small>
-				@article{sen12mscr,<br>
-						 &nbsp &nbsp &nbsp &nbsp title = {{Multisensor Data Fusion for Cloud Removal in Global and All-Season Sentinel-2 Imagery}},<br>
-						 &nbsp &nbsp &nbsp &nbsp author = {Ebel, Patrick and Meraner, Andrea and Schmitt, Michael and Zhu, Xiao Xiang},<br>
-						 &nbsp &nbsp &nbsp &nbsp journal = {IEEE Transactions on Geoscience and Remote Sensing},<br>
-						 &nbsp &nbsp &nbsp &nbsp year = {2020}<br>
-						 &nbsp &nbsp &nbsp &nbsp publisher = {IEEE}<br>
-				}
-			</small>
-			</p>
-        </div>
-   </div>
-</section>
-
-           
-           <figure class="item">
-           <img src="../assets/img/logos/unibw_logo.png" style="float: right; width: 7%; margin-right: 1%; margin-bottom: 0.5em;"> 
-           <img src="../assets/img/logos/DLR_Logo.svg" style="float: right; width: 10%; margin-right: 1%; margin-bottom: 0.5em;">
-           <img src="../assets/img/logos/Logo_of_the_Technical_University_of_Munich.svg" style="float: right; width: 15%; margin-right: 1%; margin-bottom: 0.5em;">
-
-
-         <p style="position: float; bottom: 0px; left: 0px; width: 250px;">
-         <br ><br ><br ><br ><br >
-           © Patrick Ebel <a href="https://pwjebel.com"; target="_blank">www.pwjebel.com</a>.
-         </p>    
-         		   
-       <!-- CONTACT  SECTION END-->
-
-    <!-- JAVASCRIPT FILES PLACED AT THE BOTTOM TO REDUCE THE LOADING TIME  -->
-    <!-- BOOTSTRAP SCRIPTS  -->
-    <script src="../assets/js/bootstrap.js"></script>
-     <!-- EASING SCROLL SCRIPTS PLUGIN  -->
-    <script src="../assets/js/custom.js"></script>
-    
+  <footer class="site-footer">
+    <p class="site-footer__copy">
+      &copy; Patrick Ebel <a href="https://pwjebel.com" target="_blank" rel="noopener noreferrer">www.pwjebel.com</a>.
+    </p>
+    <div class="partner-logos">
+      <img src="../assets/img/logos/Logo_of_the_Technical_University_of_Munich.svg" alt="Technical University of Munich (TUM)" loading="lazy" decoding="async">
+      <img src="../assets/img/logos/DLR_Logo.svg" alt="German Aerospace Center (DLR)" loading="lazy" decoding="async">
+      <img src="../assets/img/logos/unibw_logo.webp" alt="University of the Bundeswehr Munich (UniBw)" width="314" height="371" loading="lazy" decoding="async">
+    </div>
+  </footer>
 </body>
 </html>
-
-
-
-

@@ -1,307 +1,278 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml">
+<html lang="en">
 <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
-    <meta name="description" content="Data Sets and Models for Cloud Removal in Optical Spaceborne Satellite Data" />
-    <meta name="author" content="Patrick Ebel" />
-    <!--[if IE]>
-        <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
-        <![endif]-->
-    <title>Cloud Removal in Satellite Data</title>
-    <!-- BOOTSTRAP CORE STYLE CSS -->
-    <link href="assets/css/bootstrap.css" rel="stylesheet" />
-    <!-- Font-Awesome Icons Styles -->
-    <link href="assets/css/font-awesome.css" rel="stylesheet" />
-     <!-- Pretty Photo For PopUp Styles -->
-    <link href="assets/css/prettyPhoto.css" rel="stylesheet" />
-    <!-- CUSTOM STYLE CSS -->
-    <link href="assets/css/custom.css" rel="stylesheet" />    
-    <!-- GOOGLE FONT -->
-    <link href='http://fonts.googleapis.com/css?family=Open+Sans' rel='stylesheet' type='text/css' />
-
-<style>
-
-</style>
-
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Data Sets and Models for Cloud Removal in Optical Spaceborne Satellite Data">
+  <meta name="author" content="Patrick Ebel">
+  <title>Cloud Removal in Satellite Data</title>
+  <link rel="stylesheet" href="assets/css/custom.css">
 </head>
 <body>
-		 <section id="home-sec">
-		 <div class="imgandtextbanner">
-		 	<img src="assets/img/banners/ROIs1868_115/banner.gif" alt="cloudy_banner" style="width:80%; height:800px;">
-		  	<div class="centeredtextblock">
-				<h1>Cloud Removal for Satellite Data </h1> 
-				<h4>Data Sets and Models for Cloud Removal <br> 
-					in Optical Spaceborne Satellite Data</h4>
-		  	</div>
-		</div> 
-		   
-		 </section>
-
-    <!-- HOME/VEDIO SECTION END-->
-	<br />
-<br />
-<br />
-<br />
-       <section id="Introduction-sec"  >
-
-           
-            <div class="container basic-set" >
-                <div class="row text-center">
-                    <div class="col-md-12">
-                        <h3 class="head-line"><span ></span>   Introduction <span > </span> </h3>
-                        
-                    </div>
-                </div>
-              <p class="lfs96-p">
-                    The majority of all optical observations collected via spaceborne satellites are affected by haze or clouds. Consequently, persistent cloud coverage affects the remote sensing practitioner's capabilities of a continuous and seamless monitoring of our planet.
-                    The mission of this site is to facilitate research and development around optical satellite image reconstruction, and to provide the data needed for reconstructing cloud-covered information in satellite observations around the world.
-			  </p> <br />
-              <p class="lfs96-p">
-					Preceding efforts in this domain were typically confined to narrowly-defined regions of interest, not addressing the matter of generalization to previously unseen areas or across seasons. The data sets presented on this site provide curated observations to train and test contemporary deep learning approaches for the purpose of satellite image reconstruction. For this purpose, the sampled regions of interest are distributed across all continents of Earth, captured throughout the year and across seasons. Moreover, all extent of cloud coverage is represented&mdash;from filmy and semi-transparent haze to wide and thick cloud coverage, to model and reflect conditions encountered in practice.
-		      </p> <br />
-              <p class="lfs96-p">
-					While the Earth observation community enjoys an evergrowing amount of satellite missions equipped with specialised sensors, the image modalities of relevance and considered in cloud removal are typically two-fold: 
-					 <ul class="lfs96-p">
-					  <li><b>Optical observations.</b> Consist of multiple spectral bands, potentially including RGB channels. While allowing for application such as land and climate monitoring, emergency management or security analysis, these sensors are sensitive to atmospheric disturbances and clouds.</li>
-					  <li><b>Synthetic Aperture Radar (SAR) measurements.</b> Acquired via active sensors based on radar technology that is practically unaffected by clouds. This modality can be used to complement cloud-covered optical data.</li>
-					 </ul> 
-              </p>
-              
-              <p class="lfs96-p">
-					To facilitate future research addressing the challenge of cloud removal, we offer two global, multi-seasonal and readily pre-processed data sets, which are as follows.
-              </p>
-              
-           </div>
-           </section>
-           
-           <figure class="item">
-			<div class="image-wrapper">
-			  <img src="assets/img/full_scene/s2_ROIs1868_115_ImgNo_3_2018-02-11_full_ROI.png"/>
-			  <!--<span><small>Sevilla in Spain</small></span>-->
-			</div>
-
-			<div class="image-wrapper">
-			  <img src="assets/img/full_scene/s2_ROIs1868_127_ImgNo_27_2018-11-29_full_ROI.png" />
-			  <!--<span><small>A mountainous region in Iran</small></span>-->
-			</div>
-
-			<div class="image-wrapper">
-			  <img src="assets/img/full_scene/s2_ROIs1970_83_ImgNo_12_2018-06-01_full_ROI.png" />
-			  <!--<span><small>An area closeby Mosul</small></span>-->
-			</div>
-			
-   			<div class="image-wrapper">
-			  <img src="assets/img/full_scene/s2_ROIs2017_108_ImgNo_16_2018-07-17_full_ROI.png" />
-			  <!--<span><small>Istanbul in Turkey</small></span>-->
-			</div>
-			<figcaption class="caption"><small>Exemplary optical Sentinel-2 observations contained in our data set. Satellites allows for a frequent mapping of large areas. A global coverage across seasons is needed for many Remote Sensing applications.</small></figcaption>
-			</figure>
-<br />
-<br />
-		   <section id="Statistics1-sec"  >
-           
-            <div class="container basic-set" >
-                <div class="row text-center">
-                    <div class="col-md-12">
-                        <h3 class="head-line"><span ></span>  I. SEN12MS-CR - Multi-Modal Single-Temporal Cloud Removal <span > </span> </h3>
-                        
-                    </div>
-                </div>
-					  <p class="lfs96-p">
-                      SEN12MS-CR is a multi-modal and mono-temporal data set for cloud removal. It contains observations covering 175 globally distributed Regions of Interest recorded in one of four seasons throughout the year of 2018. For each region, paired and co-registered synthetic aperture radar (SAR) Sentinel-1 measurements as well as cloudy and cloud-free optical multi-spectral Sentinel-2 observations from European Space Agency's Copernicus mission are provided. The Sentinel satellites provide public access data and are among the most prominent satellites in Earth observation.
-                    <div class="row text-center">
-                      	<a href="https://patricktum.github.io/cloud_removal/sen12mscr/"; target="_blank">You can find the data set <b>HERE</b>.</a>
-                      </div>
-                  </p>    
-                         			  
-           <figure class="item">
-            	<img src="assets/img/monotemp_full_scene.png" class="img-responsive " alt="" width="1000px" style="margin:auto;"/>
-                <figcaption class="caption"><small>Exemplary cloud removal results. Left to right: Radar data, loud-covered optical data, cloud-removed optical predictions and cloud-free reference optical data.</small></figcaption>
-		   </figure>
-		   
-           </div>
-           </section>
-           </section>
-<br />
-<br />
-		   <section id="Statistics2-sec"  >
-           
-            <div class="container basic-set" >
-                <div class="row text-center">
-                    <div class="col-md-12">
-                        <h3 class="head-line"><span ></span>  II. SEN12MS-CR-TS - Multi-Modal Multi-Temporal Cloud Removal <span > </span> </h3>
-                        
-                    </div>
-                </div>
-					  <p class="lfs96-p">
-                     SEN12MS-CR-TS is a multi-modal and multi-temporal data set for cloud removal. It contains time-series of paired and co-registered Sentinel-1 and cloudy as well as cloud-free Sentinel-2 data from European Space Agency's Copernicus mission. Each time series contains 30 cloudy and clear observations regularly sampled throughout the year 2018. Our multi-temporal data set is readily pre-processed and backward-compatible with SEN12MS-CR.
-                      <div class="row text-center">
-                      	<a href="https://patricktum.github.io/cloud_removal/sen12mscrts/"; target="_blank">You can find the data set <b>HERE</b>.</a>
-                      </div>
-                  </p>
-
-                  
-           <figure class="item">
-            <img src="assets/img/ts_sar.gif" style="float: left; width: 32%; margin-right: 1%; margin-bottom: 0.5em;">
-            <img src="assets/img/ts_cloudy.gif" style="float: left; width: 32%; margin-right: 1%; margin-bottom: 0.5em;">
-            <img src="assets/img/ts_cloudfree.gif" style="float: left; width: 32%; margin-right: 1%; margin-bottom: 0.6em;">
-            <figcaption><small>Exemplary sequence-to-sequence cloud removal results. Left to right: Radar time series, (cloud-covered) optical time series and cloud-removed optical predictions.</small></figcaption>
-		   </figure>
-<br />
-<br />
-            
-		   <section id="Statistics2-sec"  >
-           
-            <div class="container basic-set" >
-                <div class="row text-center">
-                    <div class="col-md-12">
-                        <h3 class="head-line"><span ></span>  III. UnCRtainTS - Uncertainty prediction for Cloud Removal <span > </span> </h3>
-                        
-                    </div>
-                </div>
-					  <p class="lfs96-p">
-                     UnCRtainTS is a state-of-the-art neural network for multi-modal multi-temporal cloud removal. At the time of its release, it outperforms all baselines on both SEN12MS-CR and SEN12MS-CR-TS. In addition to providing cloud-removed satellite images, UnCRtainTS also predicts pixel-wise uncertainty maps. The uncertainty maps are indicative of the potential error on a per-sample basis, and are available even at inference time without ground truth references. This allows to control the quality of reconstructed satellite images, which may be required for safety-critical downstream applications in remote sensing.
-                      <div class="row text-center">
-                      	<a href="https://github.com/PatrickTUM/UnCRtainTS"; target="_blank">You can find the model <b>HERE</b>.</a>
-                      </div>
-                  </p>
-                  
-           <figure class="item">
-            	<img src="assets/img/uncrtaints_architecture.png" class="img-responsive " alt="" width="1000px" style="margin:auto;"/>
-                <figcaption class="caption"><small>Architecture of UnCRtainTS. Given a sequence of cloudy satellite images, the model predicts a cloud-free observation and associated uncertainty maps.</small></figcaption>
-		   </figure>
-                  
-            <p style="clear: both;">
-           </div>
-           </section>
-		   <br />
-           
-<br />
-<br />
-		   <section id="Download-sec"  >
-
-           
-            <div class="container basic-set" >
-                <div class="row text-center">
-                    <div class="col-md-12">
-
-                        <h3 class="head-line"><span ></span>   Citation <span > </span> </h3>
-                        
-                    </div>
-                </div>
-		    <div class="txt-block">
-
-                  
-
-
-<div class="txt-block">
-
-									<p style="max-width:1000px;">
-											&nbsp &nbsp If you utilize our data sets in your work, please use the following citations:
-									</p>
-									<p id = "rcorners2">
-									<small>
-@article{sen12mscr,<br>
-         &nbsp &nbsp &nbsp &nbsp title = {{Multisensor Data Fusion for Cloud Removal in Global and All-Season Sentinel-2 Imagery}},<br>
-         &nbsp &nbsp &nbsp &nbsp author = {Ebel, Patrick and Meraner, Andrea and Schmitt, Michael and Zhu, Xiao Xiang},<br>
-         &nbsp &nbsp &nbsp &nbsp journal = {IEEE Transactions on Geoscience and Remote Sensing},<br>
-         &nbsp &nbsp &nbsp &nbsp year = {2020},<br>
-         &nbsp &nbsp &nbsp &nbsp publisher = {IEEE},<br>
-       	 &nbsp &nbsp &nbsp &nbsp url = {"<a href="https://doi.org/10.1109/TGRS.2020.3024744"; target="_blank">https://doi.org/10.1109/TGRS.2020.3024744</a>"}<br>
-}
-									</small>
-									</p>
-									
-									<p id = "rcorners2">
-									<small>
-@article{sen12mscrts,<br>
-         &nbsp &nbsp &nbsp &nbsp title = {{SEN12MS-CR-TS: A Remote Sensing Data Set for Multi-modal Multi-temporal Cloud Removal}},<br>
-         &nbsp &nbsp &nbsp &nbsp author = {Ebel, Patrick and Xu, Yajin and Schmitt, Michael and Zhu, Xiao Xiang},<br>
-         &nbsp &nbsp &nbsp &nbsp journal = {IEEE Transactions on Geoscience and Remote Sensing},<br>
-         &nbsp &nbsp &nbsp &nbsp year = {2022},<br>
-         &nbsp &nbsp &nbsp &nbsp publisher = {IEEE},<br>
-       	 &nbsp &nbsp &nbsp &nbsp url = {"<a href="https://doi.org/10.1109/TGRS.2022.3146246"; target="_blank">https://doi.org/10.1109/TGRS.2022.3146246</a>"}<br>
-}
-									</small>
-									</p>
-									
-									<p id = "rcorners2">
-									<small>
-@inproceedings{uncrtaints,<br>
-         &nbsp &nbsp &nbsp &nbsp title = {{UnCRtainTS: Uncertainty Quantification for Cloud Removal in Optical Satellite Time Series}},<br>
-         &nbsp &nbsp &nbsp &nbsp author = {Ebel, Patrick and Garnot, Vivien Sainte Fare and Schmitt, Michael and Wegner, Jan and Zhu, Xiao Xiang},<br>
-         &nbsp &nbsp &nbsp &nbsp booktitle = {Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition Workshops},<br>
-         &nbsp &nbsp &nbsp &nbsp year = {2023},<br>
-         &nbsp &nbsp &nbsp &nbsp organization = {IEEE},<br>
-       	 &nbsp &nbsp &nbsp &nbsp url = {"<a href="https://arxiv.org/abs/2304.05464"; target="_blank">https://arxiv.org/abs/2304.05464</a>"}<br>
-}
-									</small>
-									</p>
-                  
-        </div>
-
-
-</div>
-		
-           
-            <div class="container basic-set" >
-                <div class="row text-center">
-                    <div class="col-md-12">
-
-                        <h3 class="head-line"><span ></span>   Related Work <span > </span> </h3>
-                        
-                    </div>
-                </div>
-		    <div class="txt-block">
-
-                  
-
-
-<div class="txt-block">
-
-    <p style="max-width:1000px;">
-		    &nbsp &nbsp You can find my dissertation, enveloping all of our work on cloud removal, publicly accessible <a href="https://mediatum.ub.tum.de/?id=1708626"; target="_blank"><b>here</b></a>. 
-	            <br />
-	            &nbsp &nbsp Beyond this, you may also be interested in our following related studies:
-    </p>
-			<small>
-			    <ul>
-                    <li>Meraner, A., Ebel, P., Zhu, X. X., & Schmitt, M. (2020). Cloud removal in Sentinel-2 imagery using a deep residual neural network and SAR-optical data fusion. ISPRS Journal of Photogrammetry and Remote Sensing, 166, 333-346. <a href=" https://www.sciencedirect.com/science/article/pii/S0924271620301398"; target="_blank">Link.</a></li>
-
-                    <li>Xu, F., Shi, Y., Ebel, P., Yu, L., Xia, G. S., Yang, W., & Zhu, X. X. (2022). GLF-CR: SAR-enhanced cloud removal with global–local fusion. ISPRS Journal of Photogrammetry and Remote Sensing, 192, 268-278. <a href="https://www.sciencedirect.com/science/article/pii/S0924271622002064"; target="_blank">Link.</a></li>
-
-                    <li>Gu, Z., Ebel, P., Yuan, Q., Schmitt, M., & Zhu, X. X. (2022, July). Explicit Haze & Cloud Removal for Global Land Cover Classification. In CVPR 2022 Workshop on Multimodal Learning for Earth and Environment (pp. 1-6). <a href="https://sites.google.com/view/rainforest-challenge"; target="_blank">Link.</a></li>
-
-                    <li>Gawlikowski, J., Ebel, P., Schmitt, M., & Zhu, X. X. (2022). Explaining the Effects of Clouds on Remote Sensing Scene Classification. IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing. <a href="https://ieeexplore.ieee.org/abstract/document/9956865"; target="_blank">Link.</a></li>
-            </ul> 
-	    </small>
-              
+  <header id="home-sec" class="hero-section">
+    <div class="hero-banner">
+      <img
+        class="hero-banner__img hero-banner__img--clear"
+        src="assets/img/banners/ROIs1868_115/clear.webp"
+        alt="Cloud-free optical Sentinel-2 satellite view"
+        width="1200"
+        height="582"
+        fetchpriority="high"
+        decoding="async"
+      >
+      <img
+        class="hero-banner__img hero-banner__img--cloudy"
+        src="assets/img/banners/ROIs1868_115/cloudy.webp"
+        alt=""
+        aria-hidden="true"
+        width="1200"
+        height="582"
+        decoding="async"
+      >
+      <div class="hero-overlay">
+        <h1>Cloud Removal for Satellite Data</h1>
+        <p class="hero-subtitle">
+          Data Sets and Models for Cloud Removal<br>
+          in Optical Spaceborne Satellite Data
+        </p>
+      </div>
     </div>
+  </header>
 
-</div>   				
-        
+  <main>
+    <section id="Introduction-sec" class="content-section">
+      <h2 class="head-line">Introduction</h2>
+      <div class="prose">
+        <p>
+          The majority of all optical observations collected via spaceborne satellites are affected by haze or clouds. Consequently, persistent cloud coverage affects the remote sensing practitioner's capabilities of a continuous and seamless monitoring of our planet.
+          The mission of this site is to facilitate research and development around optical satellite image reconstruction, and to provide the data needed for reconstructing cloud-covered information in satellite observations around the world.
+        </p>
+        <p>
+          Preceding efforts in this domain were typically confined to narrowly-defined regions of interest, not addressing the matter of generalization to previously unseen areas or across seasons. The data sets presented on this site provide curated observations to train and test contemporary deep learning approaches for the purpose of satellite image reconstruction. For this purpose, the sampled regions of interest are distributed across all continents of Earth, captured throughout the year and across seasons. Moreover, all extent of cloud coverage is represented&mdash;from filmy and semi-transparent haze to wide and thick cloud coverage, to model and reflect conditions encountered in practice.
+        </p>
+        <p>
+          While the Earth observation community enjoys an evergrowing amount of satellite missions equipped with specialised sensors, the image modalities of relevance and considered in cloud removal are typically two-fold:
+        </p>
+        <ul>
+          <li><strong>Optical observations.</strong> Consist of multiple spectral bands, potentially including RGB channels. While allowing for application such as land and climate monitoring, emergency management or security analysis, these sensors are sensitive to atmospheric disturbances and clouds.</li>
+          <li><strong>Synthetic Aperture Radar (SAR) measurements.</strong> Acquired via active sensors based on radar technology that is practically unaffected by clouds. This modality can be used to complement cloud-covered optical data.</li>
+        </ul>
+        <p>
+          To facilitate future research addressing the challenge of cloud removal, we offer two global, multi-seasonal and readily pre-processed data sets, which are as follows.
+        </p>
+      </div>
 
-           </section>
-                  
-           <figure class="item">
-           <img src="assets/img/logos/unibw_logo.png" style="float: right; width: 7%; margin-right: 1%; margin-bottom: 0.5em;"> 
-           <img src="assets/img/logos/DLR_Logo.svg" style="float: right; width: 10%; margin-right: 1%; margin-bottom: 0.5em;">
-           <img src="assets/img/logos/Logo_of_the_Technical_University_of_Munich.svg" style="float: right; width: 15%; margin-right: 1%; margin-bottom: 0.5em;">
-		   </figure>
-  
-         <p style="position: float; bottom: 0px; left: 0px; width: 250px;">
-         <br ><br ><br ><br ><br >
-           © Patrick Ebel <a href="https://pwjebel.com"; target="_blank">www.pwjebel.com</a>.
-         </p>    
-         
-       <!-- CONTACT  SECTION END-->
+      <figure class="media-figure">
+        <div class="scene-grid">
+          <img
+            src="assets/img/full_scene/s2_ROIs1868_115_ImgNo_3_2018-02-11_full_ROI.webp"
+            alt="Sentinel-2 optical observation of Sevilla in Spain"
+            width="640"
+            height="488"
+            loading="lazy"
+            decoding="async"
+          >
+          <img
+            src="assets/img/full_scene/s2_ROIs1868_127_ImgNo_27_2018-11-29_full_ROI.webp"
+            alt="Sentinel-2 optical observation of a mountainous region in Iran"
+            width="640"
+            height="488"
+            loading="lazy"
+            decoding="async"
+          >
+          <img
+            src="assets/img/full_scene/s2_ROIs1970_83_ImgNo_12_2018-06-01_full_ROI.webp"
+            alt="Sentinel-2 optical observation of an area near Mosul"
+            width="640"
+            height="488"
+            loading="lazy"
+            decoding="async"
+          >
+          <img
+            src="assets/img/full_scene/s2_ROIs2017_108_ImgNo_16_2018-07-17_full_ROI.webp"
+            alt="Sentinel-2 optical observation of Istanbul in Turkey"
+            width="640"
+            height="488"
+            loading="lazy"
+            decoding="async"
+          >
+        </div>
+        <figcaption>
+          Exemplary optical Sentinel-2 observations contained in our data set. Satellites allows for a frequent mapping of large areas. A global coverage across seasons is needed for many Remote Sensing applications.
+        </figcaption>
+      </figure>
+    </section>
 
-    <!-- JAVASCRIPT FILES PLACED AT THE BOTTOM TO REDUCE THE LOADING TIME  -->
-    <!-- BOOTSTRAP SCRIPTS  -->
-    <script src="assets/js/bootstrap.js"></script>
-     <!-- EASING SCROLL SCRIPTS PLUGIN  -->
-    <script src="assets/js/custom.js"></script>
-    
+    <section id="Statistics1-sec" class="content-section">
+      <h2 class="head-line">I. SEN12MS-CR - Multi-Modal Single-Temporal Cloud Removal</h2>
+      <div class="prose">
+        <p>
+          SEN12MS-CR is a multi-modal and mono-temporal data set for cloud removal. It contains observations covering 175 globally distributed Regions of Interest recorded in one of four seasons throughout the year of 2018. For each region, paired and co-registered synthetic aperture radar (SAR) Sentinel-1 measurements as well as cloudy and cloud-free optical multi-spectral Sentinel-2 observations from European Space Agency's Copernicus mission are provided. The Sentinel satellites provide public access data and are among the most prominent satellites in Earth observation.
+        </p>
+      </div>
+      <p class="cta-link">
+        <a href="sen12mscr/">You can find the data set <strong>HERE</strong>.</a>
+      </p>
+
+      <figure class="media-figure">
+        <img
+          class="figure-img--wide"
+          src="assets/img/monotemp_full_scene.webp"
+          alt="Exemplary cloud removal results showing radar data, cloud-covered optical data, cloud-removed predictions, and cloud-free reference optical data"
+          width="1400"
+          height="330"
+          loading="lazy"
+          decoding="async"
+        >
+        <figcaption>
+          Exemplary cloud removal results. Left to right: Radar data, cloud-covered optical data, cloud-removed optical predictions and cloud-free reference optical data.
+        </figcaption>
+      </figure>
+    </section>
+
+    <section id="Statistics2-sec" class="content-section">
+      <h2 class="head-line">II. SEN12MS-CR-TS - Multi-Modal Multi-Temporal Cloud Removal</h2>
+      <div class="prose">
+        <p>
+          SEN12MS-CR-TS is a multi-modal and multi-temporal data set for cloud removal. It contains time-series of paired and co-registered Sentinel-1 and cloudy as well as cloud-free Sentinel-2 data from European Space Agency's Copernicus mission. Each time series contains 30 cloudy and clear observations regularly sampled throughout the year 2018. Our multi-temporal data set is readily pre-processed and backward-compatible with SEN12MS-CR.
+        </p>
+      </div>
+      <p class="cta-link">
+        <a href="sen12mscrts/">You can find the data set <strong>HERE</strong>.</a>
+      </p>
+
+      <figure class="media-figure">
+        <div class="ts-grid" data-sync-videos>
+          <video
+            muted
+            loop
+            playsinline
+            preload="none"
+            poster="assets/video/ts_sar_poster.webp"
+            width="400"
+            height="200"
+            aria-label="Radar time series"
+          >
+            <source src="assets/video/ts_sar.webm" type="video/webm">
+            <source src="assets/video/ts_sar.mp4" type="video/mp4">
+          </video>
+          <video
+            muted
+            loop
+            playsinline
+            preload="none"
+            poster="assets/video/ts_cloudy_poster.webp"
+            width="400"
+            height="200"
+            aria-label="Cloud-covered optical time series"
+          >
+            <source src="assets/video/ts_cloudy.webm" type="video/webm">
+            <source src="assets/video/ts_cloudy.mp4" type="video/mp4">
+          </video>
+          <video
+            muted
+            loop
+            playsinline
+            preload="none"
+            poster="assets/video/ts_cloudfree_poster.webp"
+            width="400"
+            height="200"
+            aria-label="Cloud-removed optical predictions time series"
+          >
+            <source src="assets/video/ts_cloudfree.webm" type="video/webm">
+            <source src="assets/video/ts_cloudfree.mp4" type="video/mp4">
+          </video>
+        </div>
+        <figcaption>
+          Exemplary sequence-to-sequence cloud removal results. Left to right: Radar time series, (cloud-covered) optical time series and cloud-removed optical predictions.
+        </figcaption>
+      </figure>
+    </section>
+
+    <section id="uncrtaints-sec" class="content-section">
+      <h2 class="head-line">III. UnCRtainTS - Uncertainty prediction for Cloud Removal</h2>
+      <div class="prose">
+        <p>
+          UnCRtainTS is a state-of-the-art neural network for multi-modal multi-temporal cloud removal. At the time of its release, it outperforms all baselines on both SEN12MS-CR and SEN12MS-CR-TS. In addition to providing cloud-removed satellite images, UnCRtainTS also predicts pixel-wise uncertainty maps. The uncertainty maps are indicative of the potential error on a per-sample basis, and are available even at inference time without ground truth references. This allows to control the quality of reconstructed satellite images, which may be required for safety-critical downstream applications in remote sensing.
+        </p>
+      </div>
+      <p class="cta-link">
+        <a href="https://github.com/PatrickTUM/UnCRtainTS" target="_blank" rel="noopener noreferrer">You can find the model <strong>HERE</strong>.</a>
+      </p>
+
+      <figure class="media-figure">
+        <img
+          class="figure-img--wide"
+          src="assets/img/uncrtaints_architecture.webp"
+          alt="Architecture diagram of UnCRtainTS showing Encoder, L-TAE temporal aggregation, Decoder, image reconstruction, and aleatoric uncertainty"
+          width="1321"
+          height="348"
+          loading="lazy"
+          decoding="async"
+        >
+        <figcaption>
+          Architecture of UnCRtainTS. Given a sequence of cloudy satellite images, the model predicts a cloud-free observation and associated uncertainty maps.
+        </figcaption>
+      </figure>
+    </section>
+
+    <section id="Download-sec" class="content-section">
+      <h2 class="head-line">Citation</h2>
+      <p class="citation-intro">If you utilize our data sets in your work, please use the following citations:</p>
+<pre class="citation-card">@article{sen12mscr,
+    title = {{Multisensor Data Fusion for Cloud Removal in Global and All-Season Sentinel-2 Imagery}},
+    author = {Ebel, Patrick and Meraner, Andrea and Schmitt, Michael and Zhu, Xiao Xiang},
+    journal = {IEEE Transactions on Geoscience and Remote Sensing},
+    year = {2020},
+    publisher = {IEEE},
+    url = {"<a href="https://doi.org/10.1109/TGRS.2020.3024744" target="_blank" rel="noopener noreferrer">https://doi.org/10.1109/TGRS.2020.3024744</a>"}
+}</pre>
+
+<pre class="citation-card">@article{sen12mscrts,
+    title = {{SEN12MS-CR-TS: A Remote Sensing Data Set for Multi-modal Multi-temporal Cloud Removal}},
+    author = {Ebel, Patrick and Xu, Yajin and Schmitt, Michael and Zhu, Xiao Xiang},
+    journal = {IEEE Transactions on Geoscience and Remote Sensing},
+    year = {2022},
+    publisher = {IEEE},
+    url = {"<a href="https://doi.org/10.1109/TGRS.2022.3146246" target="_blank" rel="noopener noreferrer">https://doi.org/10.1109/TGRS.2022.3146246</a>"}
+}</pre>
+
+<pre class="citation-card">@inproceedings{uncrtaints,
+    title = {{UnCRtainTS: Uncertainty Quantification for Cloud Removal in Optical Satellite Time Series}},
+    author = {Ebel, Patrick and Garnot, Vivien Sainte Fare and Schmitt, Michael and Wegner, Jan and Zhu, Xiao Xiang},
+    booktitle = {Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition Workshops},
+    year = {2023},
+    organization = {IEEE},
+    url = {"<a href="https://arxiv.org/abs/2304.05464" target="_blank" rel="noopener noreferrer">https://arxiv.org/abs/2304.05464</a>"}
+}</pre>
+    </section>
+
+    <section id="related-work-sec" class="content-section">
+      <h2 class="head-line">Related Work</h2>
+      <p class="citation-intro">
+        You can find my dissertation, enveloping all of our work on cloud removal, publicly accessible <a href="https://mediatum.ub.tum.de/?id=1708626" target="_blank" rel="noopener noreferrer"><strong>here</strong></a>.<br>
+        Beyond this, you may also be interested in our following related studies:
+      </p>
+      <ul class="related-list">
+        <li>Meraner, A., Ebel, P., Zhu, X. X., &amp; Schmitt, M. (2020). Cloud removal in Sentinel-2 imagery using a deep residual neural network and SAR-optical data fusion. ISPRS Journal of Photogrammetry and Remote Sensing, 166, 333-346. <a href="https://www.sciencedirect.com/science/article/pii/S0924271620301398" target="_blank" rel="noopener noreferrer">Link.</a></li>
+        <li>Xu, F., Shi, Y., Ebel, P., Yu, L., Xia, G. S., Yang, W., &amp; Zhu, X. X. (2022). GLF-CR: SAR-enhanced cloud removal with global&ndash;local fusion. ISPRS Journal of Photogrammetry and Remote Sensing, 192, 268-278. <a href="https://www.sciencedirect.com/science/article/pii/S0924271622002064" target="_blank" rel="noopener noreferrer">Link.</a></li>
+        <li>Gu, Z., Ebel, P., Yuan, Q., Schmitt, M., &amp; Zhu, X. X. (2022, July). Explicit Haze &amp; Cloud Removal for Global Land Cover Classification. In CVPR 2022 Workshop on Multimodal Learning for Earth and Environment (pp. 1-6). <a href="https://sites.google.com/view/rainforest-challenge" target="_blank" rel="noopener noreferrer">Link.</a></li>
+        <li>Gawlikowski, J., Ebel, P., Schmitt, M., &amp; Zhu, X. X. (2022). Explaining the Effects of Clouds on Remote Sensing Scene Classification. IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing. <a href="https://ieeexplore.ieee.org/abstract/document/9956865" target="_blank" rel="noopener noreferrer">Link.</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p class="site-footer__copy">
+      &copy; Patrick Ebel <a href="https://pwjebel.com" target="_blank" rel="noopener noreferrer">www.pwjebel.com</a>.
+    </p>
+    <div class="partner-logos">
+      <img src="assets/img/logos/Logo_of_the_Technical_University_of_Munich.svg" alt="Technical University of Munich (TUM)" loading="lazy" decoding="async">
+      <img src="assets/img/logos/DLR_Logo.svg" alt="German Aerospace Center (DLR)" loading="lazy" decoding="async">
+      <img src="assets/img/logos/unibw_logo.webp" alt="University of the Bundeswehr Munich (UniBw)" width="314" height="371" loading="lazy" decoding="async">
+    </div>
+  </footer>
+
+  <script src="assets/js/sync-videos.js" defer></script>
 </body>
 </html>

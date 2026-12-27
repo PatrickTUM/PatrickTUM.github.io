@@ -1,365 +1,551 @@
-
-/*=============================================================
-    Authour URI: www.binarytheme.com
-    License: Commons Attribution 3.0
-
-    http://creativecommons.org/licenses/by/3.0/
-
-    100% Free To use For Personal And Commercial Use.
-    IN EXCHANGE JUST GIVE US CREDITS AND TELL YOUR FRIENDS ABOUT US
-   
-    ========================================================  */
 /* =============================================================
-   GENERAL STYLES
- ============================================================ */
+   Cloud Removal in Satellite Data — Minimal Responsive Styles
+   ============================================================= */
+
+:root {
+  --bg: #ffffff;
+  --text: #2e3236;
+  --text-muted: #555b61;
+  --heading: #4d5d53;
+  --link: #2b6cb0;
+  --link-hover: #1d4d82;
+  --border: #d5d8dc;
+  --table-border: #cfd4da;
+  --table-head-bg: #f3f4f6;
+  --code-bg: #f6f8fa;
+  --max-content: 1000px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
 body {
-    font-family: 'Arial', sans-serif;
-    padding-bottom:72px;
-   
+  margin: 0;
+  padding: 0 0 3.5rem;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  line-height: 1.65;
+  overflow-x: clip;
 }
 
-.basic-set {
-    padding-top:0px;
-    padding-bottom:10px;
-    font-size:18px;
+a {
+  color: var(--link);
+  text-decoration: none;
 }
-.head-line {
-    font-size:30px;
-    color:#4d5d53; /*TODO:#fff; */
-    padding-bottom:10px;
-    text-transform:uppercase;
-    font-weight:800;
+
+a:hover,
+a:focus-visible {
+  color: var(--link-hover);
+  text-decoration: underline;
 }
-    .head-line span {
-        color:#000;
-    }
-.black-btn {
-    background-color: #000000;
-    border-color: #FF0000;
+
+a:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+  border-radius: 2px;
 }
-    .black-btn:hover {
-        background-color: #000000;
-        border-color: #FF0000;
-    }
-    
+
+img,
+video,
+iframe {
+  max-width: 100%;
+  display: block;
+}
+
 /* =============================================================
-   FIGURE STYLES
- =========================================================== */
+   HERO BANNER
+   ============================================================= */
 
-/*Figure with sub-captions*/
-figure {
-  text-align: center;
-  margin: 5px;
-
+.hero-section {
+  width: 100%;
+  margin: 0 auto;
 }
-figure img {
+
+.hero-banner {
+  position: relative;
+  width: min(88%, 1180px);
+  height: clamp(240px, 46vw, 560px);
+  margin: 0 auto;
+  overflow: hidden;
+  background-color: #16191e;
+  display: grid;
+  place-items: center;
+}
+
+.hero-banner__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  user-select: none;
+  pointer-events: none;
+}
+
+.hero-banner__img--cloudy {
+  opacity: 0;
+  will-change: opacity;
+  animation: hero-cloud-fade 6.4s ease-in-out infinite;
+}
+
+@keyframes hero-cloud-fade {
+  0%,
+  38% {
+    opacity: 0;
+  }
+  48%,
+  88% {
+    opacity: 1;
+  }
+  98%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.hero-overlay {
+  position: relative;
+  z-index: 1;
+  max-width: min(90%, 820px);
+  padding: clamp(1rem, 3.2vw, 2.25rem) clamp(1.25rem, 4.2vw, 3rem);
+  background-color: rgba(0, 0, 0, 0.78);
+  color: #ffffff;
+  text-align: center;
+}
+
+.hero-overlay h1 {
+  margin: 0;
+  font-size: clamp(1.55rem, 4.6vw, 3.9rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+}
+
+.hero-subtitle {
+  margin: clamp(0.65rem, 1.8vw, 1.35rem) 0 0;
+  font-size: clamp(0.95rem, 2vw, 1.55rem);
+  font-weight: 600;
+  line-height: 1.38;
+  color: #f2f4f7;
+}
+
+@media (max-width: 768px) {
+  .hero-banner {
+    width: 100%;
+    height: clamp(230px, 60vw, 420px);
+  }
+}
+
+/* =============================================================
+   MAIN CONTENT & SECTIONS
+   ============================================================= */
+
+main {
+  padding-top: clamp(2.25rem, 5vw, 4rem);
+}
+
+.content-section {
+  width: 100%;
+  max-width: var(--max-content);
+  margin: 0 auto;
+  padding-inline: clamp(1rem, 4vw, 2rem);
+}
+
+.content-section + .content-section {
+  margin-top: clamp(2.75rem, 5.5vw, 4.25rem);
+}
+
+.head-line {
+  margin: 0 0 clamp(1rem, 2.2vw, 1.5rem);
+  color: var(--heading);
+  font-size: clamp(1.25rem, 2.4vw, 1.85rem);
+  font-weight: 800;
+  line-height: 1.25;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+}
+
+.sub-heading {
+  margin: 2rem 0 0.75rem;
+  font-size: clamp(1.05rem, 1.4vw, 1.2rem);
+  font-weight: 700;
+  color: var(--text);
+}
+
+.sub-heading--centered {
+  text-align: center;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.prose p {
+  margin: 0 0 1.1rem;
+  text-align: justify;
+  hyphens: auto;
+}
+
+.prose p:last-child {
+  margin-bottom: 0;
+}
+
+.prose ul {
+  margin: 0.65rem 0 1.15rem;
+  padding-left: 1.5rem;
+  text-align: justify;
+  hyphens: auto;
+}
+
+.prose li + li {
+  margin-top: 0.5rem;
+}
+
+@media (max-width: 639px) {
+  .prose p,
+  .prose ul {
+    text-align: left;
+    hyphens: none;
+  }
+}
+
+.cta-link {
+  margin: 1.1rem 0 0;
+  text-align: center;
+}
+
+.note-centered {
+  max-width: 820px;
+  margin: 1rem auto 0;
+  text-align: center;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--text);
+}
+
+/* =============================================================
+   FIGURES, GALLERIES, VIDEOS & MAP
+   ============================================================= */
+
+.media-figure {
+  margin: clamp(1.5rem, 3vw, 2.25rem) auto 0;
+  text-align: center;
+}
+
+.media-figure img {
+  margin: 0 auto;
+  height: auto;
+}
+
+.media-figure figcaption {
+  max-width: 880px;
+  margin: 0.7rem auto 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.figure-img--wide {
+  width: 100%;
+  max-width: 1000px;
+}
+
+.figure-img--map {
+  width: 100%;
+  max-width: 900px;
+}
+
+.figure-img--sample {
+  width: 100%;
+  max-width: 800px;
+}
+
+/* 2x2 optical Sentinel-2 sample grid */
+.scene-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(6px, 1vw, 10px);
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.scene-grid img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 640 / 488;
+  object-fit: cover;
+}
+
+/* 3-up synchronized time-series video strip */
+.ts-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(4px, 1.1vw, 12px);
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.ts-grid video {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2 / 1;
+  background-color: #111111;
+}
+
+/* Interactive Google My Maps embed */
+.map-embed {
+  width: 100%;
+  max-width: 960px;
+  aspect-ratio: 2 / 1;
+  min-height: 300px;
+  margin: 0 auto;
+  border: 1px solid var(--border);
+  background-color: #f3f4f6;
+}
+
+@media (max-width: 639px) {
+  .map-embed {
+    aspect-ratio: 4 / 3;
+    min-height: 280px;
+  }
+}
+
+/* =============================================================
+   TABLES
+   ============================================================= */
+
+.table-title {
+  margin: 1.75rem 0 0.65rem;
+  text-align: center;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 0.75rem auto 1.25rem;
+}
+
+.data-table {
+  width: auto;
+  max-width: 100%;
+  margin: 0 auto;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+@media (min-width: 640px) {
+  .data-table {
+    min-width: min(100%, 580px);
+  }
+}
+
+.data-table th,
+.data-table td {
+  border: 1px solid var(--table-border);
+  padding: 0.55rem 1rem;
   vertical-align: top;
 }
 
-/*Figure with centered text overlay*/
-/* Container holding the image and the text */
-.imgandtextbanner {
-  position: relative;
-  text-align: center;
-  color: white;
-  opacity: 0.9;
-}
-/* Centered text block */
-.centeredtextblock {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  color: white;
-  background-color: black;
-  opacity: 0.85;
-  transform: translate(-50%, -50%);
-  max-width: 80%;
-  max-height:80%;
+.data-table thead th {
+  background-color: var(--table-head-bg);
+  color: var(--text);
+  font-weight: 600;
+  vertical-align: middle;
+  white-space: nowrap;
 }
 
-.image-wrapper {
-  box-sizing:border-box;
-  float: left;
-  margin-bottom:5px;
-  width: 50%;
-}
-
-.image-wrapper:nth-child(even)
-{
+.data-table--benchmark th,
+.data-table--benchmark td {
   text-align: left;
-  padding-left:5px;
 }
 
-.image-wrapper:nth-child(odd)
-{
+.data-table--benchmark th:not(:first-child),
+.data-table--benchmark td:not(:first-child) {
   text-align: right;
-  padding-right:5px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
-.image-wrapper > img {
-  width: 35%;
+.data-table--benchmark .best {
+  font-weight: 700;
 }
 
-.image-wrapper > span {
-  position: relative;
+.data-table--benchmark tbody.table-group-sep tr:first-child td {
+  border-top: 2px solid #444444;
+}
+
+.data-table--models {
+  width: 100%;
+}
+
+.data-table--models th {
   text-align: center;
+}
+
+.data-table--models td:nth-child(1),
+.data-table--models td:nth-child(2) {
+  text-align: center;
+  white-space: nowrap;
+}
+
+.data-table--models td:nth-child(3) {
+  text-align: left;
+}
+
+@media (max-width: 639px) {
+  .data-table {
+    font-size: 0.84rem;
+  }
+
+  .data-table th,
+  .data-table td {
+    padding: 0.45rem 0.65rem;
+  }
+
+  .data-table--models td:nth-child(1),
+  .data-table--models td:nth-child(2) {
+    white-space: normal;
+  }
+}
+
+/* =============================================================
+   DOWNLOAD COMMANDS & CITATION CARDS
+   ============================================================= */
+
+.download-block {
+  margin-bottom: 1.75rem;
+}
+
+.download-block__body {
+  text-align: center;
+}
+
+.download-block__body p {
+  margin: 0.6rem auto;
+  max-width: 860px;
+}
+
+.cmd-snippet {
   display: inline-block;
-  width: 50%;
+  max-width: 100%;
+  margin: 0.25rem 0;
+  padding: 0.3rem 0.6rem;
+  background-color: var(--code-bg);
+  border: 1px solid #e1e4e8;
+  border-radius: 4px;
+  color: #b42318;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  text-align: left;
 }
 
-
-/* =============================================================
-   NAVBAR STYLES
- =========================================================== */
-
-.navbar {
-border-radius: 0px;
-margin-bottom: 0px;
-border: 0px solid transparent;
+.citation-intro {
+  margin: 0 0 0.85rem;
 }
 
-.navbar-inverse {
-    background-color: #0E0E0E;
-border-top: 1px solid #000;
+.citation-card {
+  max-width: 100%;
+  margin: 0 0 1.25rem;
+  padding: clamp(0.9rem, 2vw, 1.25rem) clamp(0.95rem, 2.2vw, 1.35rem);
+  border: 1.5px solid var(--border);
+  border-radius: 18px;
+  background-color: #ffffff;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.78rem;
+  line-height: 1.55;
+  color: var(--text);
+  white-space: pre;
 }
 
-    .navbar-inverse .navbar-nav > li > a:hover, .navbar-inverse .navbar-nav > li > a:focus {
-        color:#f00;
-    }
-    .navbar-inverse .navbar-nav > li > a {
-        color:#fff;
-        font-size:16px;
-        padding:30px 20px;
-    }
-.navbar-toggle {
-    margin-bottom: 30px;
-}
-#nav-wrapper {
-left: 0;
-width: 100%;
-z-index: 999;
-bottom:0px;
-position: fixed;
-background-color: #ffffff;
--webkit-transition: all 0.3s ease-in-out;
--moz-transition: all 0.3s ease-in-out;
--ms-transition: all 0.3s ease-in-out;
--o-transition: all 0.3s ease-in-out;
-transition: all 0.3s ease-in-out;
-}
-/* =============================================================
-   HOME/VEDIO SECTION STYLES
- ============================================================ */
-#home-sec {
-    height:740px;
-    color:#4d5d53; /*TODO:#fff; */
-    text-align:center;
-    border-bottom:0px solid #000;
-}
-    #home-sec .overlay {
-        background-color:rgba(255, 255, 255, 0);
-        min-height:740px;
-		align-items: center;
-		justify-content: center;
-    }
-    #home-sec h1 {
-        /*padding-top:200px; */
-        font-size:80px;
-        font-weight:900;
-        padding-bottom:30px;
-    }
-	#home-sec h4 {
-        padding-top:20px;
-        font-size:30px;
-        font-weight:900;
-        padding-bottom:0px;
-    }
-        #home-sec h1 i {
-            color:#f00;
-        }
-            
-/* =============================================================
-   SERVICES SECTION STYLES
- ============================================================ */
-.txt-block {
-    padding-bottom:30px;
+.citation-card:last-child {
+  margin-bottom: 0;
 }
 
+.related-list {
+  margin: 0.75rem 0 0;
+  padding-left: 1.4rem;
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+.related-list li + li {
+  margin-top: 0.65rem;
+}
 
 /* =============================================================
-   JUST TEXT SECTION STYLES
- ============================================================ */
-#Just-text {
-      background-color:#000;
-}
-.mid-txt {
-    padding-top:40px;
-    padding-bottom:40px;
-    font-size:30px;
-    font-weight:900;
-    color:#fff;
+   FOOTER & PARTNER LOGOS
+   ============================================================= */
+
+.site-footer {
+  width: 100%;
+  max-width: var(--max-content);
+  margin: clamp(3rem, 6vw, 4.5rem) auto 0;
+  padding: 1.5rem clamp(1rem, 4vw, 2rem) 0;
+  border-top: 1px solid #eceff1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem 2rem;
 }
 
-/*==========================================
-   GALLERY/ PORTFOLIO STYLES
-    =====================================================*/
-
-#port-folio {
-    padding-top: 10px; 
-    min-height:550px;
-}
-.portfolio-item {
-    border:0px solid #f00;
-    margin:3px;
-}
-    .portfolio-item p {
-        padding:12px;
-        color:#fff;
-        line-height:25px;
-    }
-
-.portfolio-item .overlay {
-   
-  background-color: #000;
-  text-align: center;
-  padding-bottom:30px;
-  
+.site-footer__copy {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--text-muted);
 }
 
-/*==========================================
-   GALLERY/ PORTFOLIO FILTER STYLES
-    =====================================================*/
-ul#filters {
-	padding: 0px;
+.partner-logos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem;
 }
-#filters {
-	margin: 3% 0;
-	padding: 0;
-	list-style: none;
-	text-align: center;
+
+.partner-logos img {
+  height: clamp(34px, 4.8vw, 52px);
+  width: auto;
+  object-fit: contain;
 }
-	#filters li {
-		display: -webkit-inline-box;
-	}
-	#filters li span {
-		display: block;
-		padding: 5px 4px;
-		text-decoration: none;
-		color: #d51111;
-		cursor: pointer;
-		font-size: 18px;
-	}
- 	#port-folio .portfolio-item {
-		-webkit-box-sizing: border-box;
-		-moz-box-sizing: border-box;
-		-o-box-sizing: border-box;
-		width: 100%;		
-		float:left;
-		overflow:hidden;
-        display:none;
-	}
+
+@media (max-width: 520px) {
+  .site-footer {
+    flex-direction: column-reverse;
+    align-items: flex-start;
+  }
+}
+
 /* =============================================================
-   PRICE SECTION STYLES
- ============================================================ */
+   REDUCED MOTION SUPPORT
+   ============================================================= */
 
-#price-sec {
-    background-color:#e1e1e1;
-}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 
-.price-div {
-    background-color:#fff;
-    padding:20px;
-    margin:5px;
-    border-radius:5px;
-    -moz-border-radius:5px;
-    -webkit-border-radius:5px;
-}
-.price-cls {
-    font-size:60px;
-    font-weight:900;
-    color:#f00;
-    padding-right:20px;
-}
-
-#price-sec .media-heading {
-    padding-top:20px;
-}
-/* =============================================================
-   CONTACT SECTION STYLES
- ============================================================ */
-#contact-sec {
-    background-image: url("../img/contact.jpg");
-    background-repeat: no-repeat;
-    background-position: center 0;
-    background-size: cover;
-    -webkit-background-size: cover;
-    color:#fff;
-}
-    #contact-sec .overlay {
-        background-color:rgba(255, 255, 255, 1);
-        min-height: 700px;
-
-    }
-    #contact-sec .social {
-        padding-top:30px;
-    }
-#contact-sec .social a {
-    font-size:25px; 
-    padding:10px 30px;
-    text-decoration:none;
-    color:#fff;
-    display:block;
-    max-width:200px;
-    margin-bottom:20px;
-}
-#contact-sec .subscribe {
-    padding-top:30px;
-    background-color:#000;
-    color:#fff;
-    height:100%;
-}
-
-    #contact-sec h2 {
-        font-weight:900;
-        color:#f00;
-    }
-
-    /*******************************************
-    Ehemals inline:
-
-     */
-#myVideo {
-    position: absolute;
-    top: 0;
-    left: 0;
-    z-index: -100;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-#myVideo2 {
-    position: relative;
-    top: 0;
-    left: 0;
-    z-index: 1;
-    width: 100%;
-    height: 100%;
-}
-#rcorners2 {
-    border-radius: 25px;
-    border: 2px solid #D5D8DC ;
-    padding: 20px;
-    max-width: 900px;
-    min-height: 200px;
-}
-
-.tg  {border-collapse:collapse;border-color:#ccc;border-spacing:0;margin:auto}
-.tg td{background-color:#fff;border-color:#ccc;border-style:solid;border-width:1px;color:#333;
-    font-family:Arial, sans-serif;font-size:14px;overflow:hidden;padding:10px 5px;word-break:normal;}
-.tg th{background-color:#f0f0f0;border-color:#ccc;border-style:solid;border-width:1px;color:#333;
-    font-family:Arial, sans-serif;font-size:14px;font-weight:normal;overflow:hidden;padding:10px 5px;word-break:normal;}
-.tg .tg-zda1{border-color:inherit;font-family:Arial, Helvetica, sans-serif !important;;text-align:center;vertical-align:top}
-.tg .tg-804w{font-family:Arial, Helvetica, sans-serif !important;;text-align:center;vertical-align:top}
-.lfs96-p{
-    max-width:1000px; margin:auto; text-align:justify;
+  .hero-banner__img--cloudy {
+    animation: none;
+    opacity: 0;
+  }
 }
